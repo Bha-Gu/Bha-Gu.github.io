@@ -203,6 +203,36 @@ pub fn Papers() -> impl IntoView {
 
                 </article>
 
+                <article class="paper-card">
+
+                    <h3>"LAD-Based Intrusion Detection System with Recursive Rule Generation"</h3>
+
+                    <p>
+
+                        "Intrusion Detection Systems (IDS) ensure the confidentiality, integrity, and availability of the data within a network. In today’s increasingly interconnected world, IDS is a major component of cybersecurity strategies. Traditional IDS, and even recent deep learning based approaches, often have high false positive rates, computational inefficiencies, and limited adaptability. To combat these challenges, we proposed a LAD-based IDS model in which we proposed a binarization technique that efficiently extracts critical patterns from heterogeneous and imbalanced network traffic data, and a modification to LAD’s rule generation that recursively generate rules one at a time. The proposed model is evaluated using well-known datasets, such as NSL-KDD and KDD-Cup99 (10%), to ensure a rigorous assessment against various attack scenarios. Experimental evaluation reveals that the IDS-LAD-based method achieved an accuracy of 82.474% and 99.942%, precision of 84.831% and 99.941%, recall of 82.474% and 99.942%, and an F2-Score of 82.519% and 99.941% on the NSL-KDD and KDD-Cup99 (10%) datasets, respectively. We have gained an accuracy of 2.47% and 0.30% in NSL-KDD and KDD-Cup99 (10%) datasets, respectively."
+
+                    </p>
+
+                    <div class="paper-tags">
+                        <span>"Anomaly Detection"</span>
+                        <span>"Binarization"</span>
+                        <span>"IDS"</span>
+                        <span>"LAD"</span>
+                        <span>"Network traffic analysis"</span>
+                    </div>
+                    <br />
+                    <div class="paper-links">
+                        <a
+                            href="https://easychair.org/publications/paper/nLc8"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span>EasyChair</span>
+                        </a>
+                    </div>
+
+                </article>
+
             </div>
 
         </section>
