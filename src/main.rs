@@ -18,7 +18,7 @@ use secret::SecretPageLogin;
 
 use leptos::mount::mount_to_body;
 use leptos::prelude::*;
-use leptos_router::components::{ParentRoute, Route, Router, Routes};
+use leptos_router::components::{ParentRoute, Route, Router, Routes, A};
 use leptos_router::hooks::use_location;
 use leptos_router::path;
 
@@ -89,17 +89,38 @@ fn App() -> impl IntoView {
 
                 <ParentRoute path=path!("/Secret") view=SecretPageLogin>
 
-                    <Route path=path!("") view=GameList />
-
-                    <Route path=path!("Pong") view=|| view! { <GamePage game_id="pong_bevy" /> } />
                     <Route
-                        path=path!("GameOfLife")
+                        path=path!("")
                         view=|| {
                             view! {
-                                <GamePage game_id="wasm-game-of-life" width="950" height="950" />
+                                <div>"Select a secret"</div>
+                                <A href="Games">"Games"</A>
                             }
                         }
                     />
+
+                    <ParentRoute path=path!("Games") view=GameList>
+
+                        <Route path=path!("") view=|| view! { <div>"Select a game"</div> } />
+                        <Route
+                            path=path!("Pong")
+                            view=|| {
+                                view! { <GamePage game_id="pong_bevy" /> }
+                            }
+                        />
+                        <Route
+                            path=path!("GameOfLife")
+                            view=|| {
+                                view! {
+                                    <GamePage
+                                        game_id="wasm-game-of-life"
+                                        width="950"
+                                        height="950"
+                                    />
+                                }
+                            }
+                        />
+                    </ParentRoute>
                 // <Route path=path!(":slug") view=PostPage />
                 </ParentRoute>
             </Routes>
