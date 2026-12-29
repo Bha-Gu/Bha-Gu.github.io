@@ -76,8 +76,19 @@ fn App() -> impl IntoView {
                         path=path!("GameOfLife")
                         view=|| {
                             view! {
-                                <GamePage game_id="wasm-game-of-life" width="950" height="950" />
+                                <GamePage
+                                    game_id="wasm-game-of-life"
+                                    width="950px"
+                                    height="950px"
+                                />
                             }
+                        }
+                    />
+
+                    <Route
+                        path=path!("Hashing")
+                        view=|| {
+                            view! { <GamePage game_id="hashing" width="90vw" height="90vh" /> }
                         }
                     />
                 </ParentRoute>
