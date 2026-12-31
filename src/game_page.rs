@@ -44,18 +44,23 @@ pub fn GamePage(
 }
 
 #[component]
-pub fn GameList() -> impl IntoView {
+pub fn GameList(game_list: &'static [(&'static str, &'static str)]) -> impl IntoView {
+    let games = game_list
+        .iter()
+        .map(|&(href, name)| view! { <A href=href>{name}</A> })
+        .collect_view();
+
     view! {
         <StaticPage>
             <div class="game-list">
                 <h2>"Games"</h2>
 
                 <div class="games-list">
-                    <A href="Pong">"Pong"</A>
-                    <A href="GameOfLife">"Game of Life"</A>
-                    <A href="Hashing">"Hashing"</A>
+                    // <A href="Pong">"Pong"</A>
+                    // <A href="GameOfLife">"Game of Life"</A>
+                    {games} // <A href="Hashing">"Hashing"</A>
                     <A href="" exact=true>
-                        "Unload Game"
+                        "Unload"
                     </A>
                 </div>
                 <Outlet />

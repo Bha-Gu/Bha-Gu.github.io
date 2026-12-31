@@ -7,10 +7,6 @@ use leptos::html;
 use leptos::leptos_dom::helpers::window_event_listener;
 use leptos::prelude::*;
 use slug::slugify;
-use wasm_bindgen::{closure::Closure, JsCast};
-use web_sys::{
-    window, Element, IntersectionObserver, IntersectionObserverEntry, IntersectionObserverInit,
-};
 
 // sync with css --navbar-height: {}px; keep it in px
 const NAVBAR_HEIGHT: f64 = 72.;

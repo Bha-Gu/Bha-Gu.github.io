@@ -62,14 +62,21 @@ fn main() {
 
 #[component]
 fn App() -> impl IntoView {
-    let routes = &["/Home", "/Posts", "/Games", "/Secret"];
+    let routes = &["/Home", "/Posts", "/Games", "/Utilities", "/Secret"];
 
     view! {
         <Router>
             <NavBar navbar_list=routes />
             <Routes fallback=|| "Not found.">
                 <Route path=path!("/") view=Home />
-                <ParentRoute path=path!("/Games") view=GameList>
+                <ParentRoute
+                    path=path!("/Games")
+                    view=move || {
+                        let games_list = &[("Pong", "Pong"), ("GameOfLife", "Game of Life")];
+
+                        view! { <GameList game_list=games_list /> }
+                    }
+                >
                     <Route path=path!("") view=|| view! { <div>"Select a game"</div> } />
                     <Route path=path!("Pong") view=|| view! { <GamePage game_id="pong_bevy" /> } />
                     <Route
@@ -84,6 +91,14 @@ fn App() -> impl IntoView {
                             }
                         }
                     />
+
+                </ParentRoute>
+
+                <ParentRoute
+                    path=path!("/Utilities")
+                    view=move || view! { <GameList game_list=&[("Hashing", "Hashing")] /> }
+                >
+                    <Route path=path!("") view=|| view! { <div>"Select a utility"</div> } />
 
                     <Route
                         path=path!("Hashing")
@@ -110,7 +125,17 @@ fn App() -> impl IntoView {
                         }
                     />
 
-                    <ParentRoute path=path!("Games") view=GameList>
+                    <ParentRoute
+                        path=path!("Games")
+                        view=|| {
+                            view! {
+                                <GameList game_list=&[
+                                    ("Pong", "Pong"),
+                                    ("GameOfLife", "Game of Life"),
+                                ] />
+                            }
+                        }
+                    >
 
                         <Route path=path!("") view=|| view! { <div>"Select a game"</div> } />
                         <Route
@@ -125,8 +150,8 @@ fn App() -> impl IntoView {
                                 view! {
                                     <GamePage
                                         game_id="wasm-game-of-life"
-                                        width="950"
-                                        height="950"
+                                        width="950px"
+                                        height="950px"
                                     />
                                 }
                             }

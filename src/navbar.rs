@@ -4,8 +4,6 @@ use leptos::prelude::*;
 use leptos_router::components::A;
 use leptos_use::{OnClickOutsideOptions, on_click_outside_with_options};
 use web_sys::window;
-use wasm_bindgen::{closure::Closure, JsCast};
-use web_sys::MediaQueryList;
 
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
